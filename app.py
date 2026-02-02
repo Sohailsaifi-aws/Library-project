@@ -244,7 +244,8 @@ def returns():
     """)
 
     issues = cur.fetchall()
-    return render_template("returns.html", issues=issues)
+    from datetime import date
+    return render_template("returns.html", issues=issues, today=date.today())
 
 
 # ------------------------------
