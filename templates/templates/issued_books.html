@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issued Books Record</title>
+</head>
+<body>
+    <h2>Issued Books Record</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Book</th>
+            <th>Student</th>
+            <th>Roll No</th>
+            <th>Issue Date</th>
+            <th>Return Date</th>
+            <th>Fine (₹)</th>
+        </tr>
+
+        {% for r in records %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.book_title }}</td>
+            <td>{{ r.student_name }}</td>
+            <td>{{ r.roll_no }}</td>
+            <td>{{ r.issue_date }}</td>
+            <td>
+                {% if r.return_date %}
+                    {{ r.return_date }}
+                {% else %}
+                    Not Returned
+                {% endif %}
+            </td>
+            <td>{{ r.fine }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

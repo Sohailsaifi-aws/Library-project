@@ -1,10 +1,11 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import mysql.connector
 from datetime import datetime
-from config import DB_CONFIG, SECRET_KEY
+import os
 
 app = Flask(__name__)
-app.secret_key = SECRET_KEY
+app.secret_key = os.getenv("SECRET_KEY", "defaultsecret")
+
 
 
 # ------------------------------
@@ -12,11 +13,12 @@ app.secret_key = SECRET_KEY
 # ------------------------------
 def get_db():
     return mysql.connector.connect(
-        host=DB_CONFIG['host'],
-        user=DB_CONFIG['user'],
-        password=DB_CONFIG['password'],
-        database=DB_CONFIG['database']
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME")
     )
+
 
 
 # ------------------------------
@@ -242,10 +244,8 @@ def returns():
         JOIN students ON issued_books.student_id = students.id
         WHERE issued_books.return_date IS NULL
     """)
-
-    issues = cur.fetchall()
-    from datetime import date
-    return render_template("returns.html", issues=issues, today=date.today())
+    issued = cur.fetchall()
+    return render_template("returns.html", issued=issued)
 
 
 # ------------------------------

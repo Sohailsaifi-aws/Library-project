@@ -1,8 +1,6 @@
 DB_CONFIG = {
-    'host': 'localhost',
+    'host': 'db',          # docker-compose service name
     'user': 'root',
-    'password': '1234',
-    'database': 'librarydb'
+    'password': '',
+    'database': 'library'  # 👈 YAHI NAAM USE KARO
 }
-
-SECRET_KEY = "aws"
